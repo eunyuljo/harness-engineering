@@ -1,0 +1,34 @@
+# Terraform
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfstate.backup
+**/.terraform.lock.hcl
+**/*.tfplan
+**/*.tfvars
+!**/*.tfvars.example
+crash.log
+crash.*.log
+**/override.tf
+**/override.tf.json
+**/*_override.tf
+**/*_override.tf.json
+
+# Claude harness artifacts
+**/.claude/audit.log
+**/.claude/settings.local.json
+
+# OS / editors
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Secrets
+*.pem
+*.key
+.env
+.env.*
+!.env.example

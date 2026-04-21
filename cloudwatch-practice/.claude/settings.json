@@ -1,0 +1,69 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(*)",
+      "Grep(*)",
+      "Glob(*)",
+      "Edit(*.tf)",
+      "Write(*.tf)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(echo:*)",
+      "Bash(pwd:*)",
+      "Bash(aws ec2 describe-*:*)",
+      "Bash(aws rds describe-*:*)",
+      "Bash(aws lambda list-*:*)",
+      "Bash(aws lambda get-*:*)",
+      "Bash(aws cloudwatch describe-*:*)",
+      "Bash(aws cloudwatch get-metric-statistics:*)",
+      "Bash(aws cloudwatch list-metrics:*)",
+      "Bash(aws resourcegroupstaggingapi get-resources:*)",
+      "Bash(terraform fmt:*)",
+      "Bash(terraform validate:*)",
+      "Bash(terraform plan:*)",
+      "Bash(terraform init:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git checkout -b *:*)",
+      "Bash(git add *.tf:*)",
+      "Bash(git commit:*)"
+    ],
+    "deny": [
+      "Bash(aws cloudwatch put-*:*)",
+      "Bash(aws cloudwatch delete-*:*)",
+      "Bash(aws ec2 run-*:*)",
+      "Bash(aws ec2 terminate-*:*)",
+      "Bash(terraform apply:*)",
+      "Bash(terraform destroy:*)",
+      "Bash(git push --force*:*)",
+      "Bash(git push -f*:*)",
+      "Bash(rm -rf *:*)",
+      "Bash(rm:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /home/ec2-user/claude-code/977099011692-estaid/harness-engineering/cloudwatch-practice/.claude/hooks/audit-log.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /home/ec2-user/claude-code/977099011692-estaid/harness-engineering/cloudwatch-practice/.claude/hooks/tf-validate.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
